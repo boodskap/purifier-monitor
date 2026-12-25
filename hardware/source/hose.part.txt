@@ -1,0 +1,12 @@
+partdown 3
+part "Purifier's own tube" {
+  bought
+  designation ""
+  mass 1 g
+  color "#f7f8f8"
+  // rough: only the ends beside the tee are drawn
+  param long = 26 mm in 10..80 mm "Length shown"
+  sketch plan on xy { tube = circle(d: 6.35 mm) - circle(d: 4.3 mm) }
+  tube = extrude(plan, long)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

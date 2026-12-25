@@ -1,0 +1,16 @@
+partdown 3
+part "Water probe" {
+  bought
+  designation "In-line TDS probe with a 1/4 inch (6.35 mm) stem and two pins"
+  mass 6 g
+  color "#f4f4f0"
+  // rough: from the sellers' stated 6.35 mm stem. Only what shows outside the tee is drawn
+  sketch stem_plan on xy { stem = circle(d: 6.35 mm) }
+  stem = extrude(stem_plan, 5 mm)
+  sketch head_plan on xy(5 mm) { head = circle(d: 10 mm) }
+  head = extrude(head_plan, 16 mm)
+  sketch neck_plan on head.end { neck = circle(d: 6 mm) }
+  neck = extrude(neck_plan, 7 mm)
+  soft = chamfer(edges(head.end, head.sides), 1 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

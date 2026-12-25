@@ -1,0 +1,24 @@
+partdown 3
+part "Cable tie, 4.8 mm wide" {
+  use holder = part("holder.part")
+  bought
+  designation "Cable tie 4.8 x 200 mm"
+  mass 1 g
+  color "#ddd8cc"
+  // rough: drawn as a closed loop, without its head and its tail
+  let r = holder.tee_d / 2
+  let zc = holder.tee_z
+  let w = holder.half_w - 1.2 mm
+  let h = holder.top_z
+  // Where the strap leaves the block's edge and meets the tee
+  let reach = sqrt(w * w + (zc - h) * (zc - h))
+  let a = atan2(h - zc, w) + acos(r / reach)
+  let ty = r * cos(a)
+  let tz = zc + r * sin(a)
+  sketch plan on yz(-2.4 mm) {
+    loop = path([-w, 1.6 mm], line([w, 1.6 mm]), line([w, h]), line([ty, tz]), arc([-ty, tz], through: [0, zc + r]), line([-w, h]))
+    band = offset(loop, 1.2 mm) - loop
+  }
+  band = extrude(plan, 4.8 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
