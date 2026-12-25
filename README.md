@@ -282,6 +282,12 @@ The monitor watches nothing while the pack is out. The receiver says when the ba
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the water purifier monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 235 x 170 x 90 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This repository is a start for a company that wants to take it further.
@@ -300,6 +306,7 @@ This repository is a start for a company that wants to take it further.
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, parts list |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
