@@ -21,6 +21,14 @@ A battery monitor for a home RO water purifier that you can print and build your
 
 **It suits purifiers with an RO membrane.** UV and UF purifiers do not lower dissolved solids, so this monitor can't tell whether they work. It has no beeper: the warning comes from the receiver or your network.
 
+## How it fits together
+
+![Cutaway of the monitor on the wall: the probe's pins reach the water inside the tee, and the case sits beside it](docs/images/cutaway.png)
+
+![Exploded view of the monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought parts are simplified. The antenna, the wires inside, the screws, the foam and the magnetic contacts are left out.
+
 ## What touches the water
 
 | Part | What to buy |
@@ -238,7 +246,7 @@ This repository is a start for a company that wants to take it further.
 |---|---|
 | [`firmware/purifier_monitor`](firmware/purifier_monitor) | The program. `purifier_monitor.ino` and `purifier_logic.h` are about purifiers. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. `source/picture` lays the parts out for the pictures above |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

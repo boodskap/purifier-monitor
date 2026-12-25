@@ -1,0 +1,10 @@
+partdown 3
+part "Thermometer's cable" {
+  bought
+  designation ""
+  mass 10 g
+  color "#22262a"
+  // For the picture only: it hangs lower than the case and goes in from below
+  thermometer_cable = tube(along: spline([[115 mm, 61 mm, 8.5 mm], [115 mm, 80 mm, 7.5 mm], [104 mm, 103 mm, 6 mm], [70 mm, 118 mm, 5 mm], [15 mm, 121 mm, 5 mm], [-18 mm, 106 mm, 7 mm], [-25 mm, 80 mm, 9 mm], [-24 mm, 64 mm, 9 mm], [-10 mm, 54 mm, 9 mm], [11 mm, 52 mm, 9 mm]]), d: 3.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

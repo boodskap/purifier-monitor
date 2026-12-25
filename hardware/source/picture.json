@@ -1,0 +1,229 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "holder": "teal",
+  "radio": "xiao_radio",
+  "cell": "lipo",
+  "charger": "board",
+  "tee": "pvc",
+  "hose_*": "frame",
+  "water_probe": "cream",
+  "probe": "steel",
+  "strap_*": "black",
+  "*_cable": "black"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "tee",
+   "hose_*",
+   "strap_*",
+   "water_run",
+   "water_arm"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 18.7,
+   "remove": "+"
+  },
+  "view": [
+   0,
+   0.38,
+   1
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     222,
+     196,
+     6
+    ],
+    "at": [
+     46,
+     34,
+     -3
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "water_run",
+    "cylinder": [
+     2.1,
+     135
+    ],
+    "axis": "y",
+    "at": [
+     115,
+     35,
+     18.7
+    ],
+    "look": "water"
+   },
+   {
+    "name": "water_arm",
+    "cylinder": [
+     3.1,
+     8
+    ],
+    "axis": "x",
+    "at": [
+     111,
+     35,
+     18.7
+    ],
+    "look": "water"
+   }
+  ],
+  "labels": {
+   "water_run": [
+    "Purified water",
+    "rises through the tee"
+   ],
+   "tee": [
+    "Push-fit tee",
+    "for drinking water"
+   ],
+   "water_probe": [
+    "Water probe",
+    "its pins touch the water"
+   ],
+   "thermometer_cable": [
+    "Thermometer cable",
+    "dry tip, behind the tee"
+   ],
+   "holder": [
+    "Tee holder",
+    "printed, on the wall"
+   ],
+   "cell": [
+    "LiPo battery",
+    "inside the snap-out pack",
+    "l"
+   ],
+   "charger": [
+    "USB-C charger",
+    "stays in the pack"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the reading"
+   ],
+   "probe_cable": [
+    "Water probe cable",
+    "loops below the case"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "*_cable",
+   "hose_*"
+  ],
+  "rows": [
+   "lid",
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "radio",
+   "case",
+   "strap_*",
+   [
+    "tee",
+    "water_probe"
+   ],
+   "probe",
+   "holder"
+  ],
+  "shift": {
+   "strap_*": [
+    -115,
+    0,
+    0
+   ],
+   "tee": [
+    -115,
+    0,
+    0
+   ],
+   "water_probe": [
+    -133,
+    0,
+    0
+   ],
+   "probe": [
+    -115,
+    0,
+    0
+   ],
+   "holder": [
+    -115,
+    0,
+    0
+   ]
+  },
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "strap_1": [
+    "Cable ties",
+    "4.8 mm wide"
+   ],
+   "tee": [
+    "Push-fit tee",
+    "1/4 inch, for drinking water"
+   ],
+   "water_probe": [
+    "Water probe",
+    "1/4 inch stem, two pins"
+   ],
+   "probe": [
+    "Thermometer",
+    "DS18B20, steel tip"
+   ],
+   "holder": [
+    "Tee holder",
+    "printed"
+   ]
+  },
+  "view": [
+   0.42,
+   0.93,
+   0.62
+  ]
+ }
+}

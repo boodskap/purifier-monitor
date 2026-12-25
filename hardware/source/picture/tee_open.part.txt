@@ -1,0 +1,27 @@
+partdown 3
+part "Push-fit tee" {
+  bought
+  designation "1/4 inch push-fit tee for drinking water, all three ends equal"
+  mass 9 g
+  color "#eef1f2"
+  // rough: size and shape vary by maker. The water ways are drawn simply, for the picture
+  param d = 14.4 mm in 12..18 mm "Body diameter"
+  param run = 40 mm in 30..50 mm "Length"
+  param arm = 20 mm in 15..26 mm "Middle to the end of the third arm"
+  sketch run_plan on yz(0 mm - run / 2) { body = circle(d: d) }
+  run_body = extrude(run_plan, run)
+  sketch arm_plan on xz { body = circle(d: d) }
+  arm_body = extrude(arm_plan, arm, down: true)
+  // Rings that let a tube go when they are pressed
+  sketch collets_plan on yz(0 mm - run / 2 - 2 mm) { ring = circle(d: 10 mm) }
+  collets = extrude(collets_plan, run + 4 mm)
+  sketch arm_collet_plan on xz { ring = circle(d: 10 mm) }
+  arm_collet = extrude(arm_collet_plan, arm + 2 mm, down: true)
+  soft = chamfer(edges(run_body.start, run_body.sides) + edges(run_body.end, run_body.sides) + edges(arm_body.end, arm_body.sides), 0.8 mm)
+  water_way = cut(along: [[0 mm - run / 2 - 3 mm, 0, 0], [run / 2 + 3 mm, 0, 0]], d: 4.3 mm)
+  arm_way = cut(along: [[0, 0, 0], [0, arm + 3 mm, 0]], d: 6.4 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame left = place(origin: [0 mm - run / 2 - 2 mm, 0, 0], z: [-1, 0, 0])
+  frame right = place(origin: [run / 2 + 2 mm, 0, 0], z: [1, 0, 0])
+  frame outlet = place(origin: [0, arm + 2 mm, 0], z: [0, 1, 0])
+}

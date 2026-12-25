@@ -1,0 +1,10 @@
+partdown 3
+part "Water probe's cable" {
+  bought
+  designation ""
+  mass 10 g
+  color "#22262a"
+  // For the picture only: it hangs lower than the case and goes in from below
+  water_probe_cable = tube(along: spline([[65 mm, 35 mm, 18.7 mm], [56 mm, 41 mm, 17 mm], [51 mm, 60 mm, 11 mm], [43 mm, 88 mm, 7 mm], [18 mm, 104 mm, 6 mm], [-5 mm, 95 mm, 8 mm], [-10 mm, 78 mm, 9 mm], [-9 mm, 66 mm, 9 mm], [0, 59 mm, 9 mm], [11 mm, 57 mm, 9 mm]]), d: 3.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
