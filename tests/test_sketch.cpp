@@ -130,6 +130,30 @@ int main() {
     CHECK(round().values.get(sensorlink::kSensorFault, 9) == 0);
   }
 
+  // D0 was not cut, so the radio board pulls it up: told in the very first report, never a reading,
+  // with water, with a dry probe and with touching wires
+  fakeCircuit.pullUp = 10000;
+  for (const double ohms : {200000.0, 10000.0, 500.0, 1e9}) {
+    fakeCircuit.ohms = ohms;
+    delay(60000);
+    r = round();
+    CHECK(!r.values.find(sensorlink::kDissolvedSolids) && r.values.get(sensorlink::kSensorFault, 9) == 1);
+    CHECK(fakeCircuit.reference == AR_INTERNAL_3_0);
+  }
+  fakeCircuit.pullUp = 1e12;
+  setWater(50);
+  sleepMinutes(20);
+  CHECK(round().values.get(sensorlink::kSensorFault, 9) == 0);
+  // A restart in the middle of a measurement leaves the capacitor charged. That is no such mistake
+  for (const double want : {5.0, 50.0}) {
+    setWater(want);
+    delay(60000);
+    fakeCircuit.capacitor = 3.3;
+    r = round();
+    CHECK(abs(ppm(r) - want) <= 1 && r.values.get(sensorlink::kSensorFault, 9) == 0);
+  }
+  setWater(50);
+
   // The thermometer fails: the water is still measured, and the fault is told
   fakeProbes[0].damaged = true;
   sleepMinutes(140);

@@ -18,6 +18,11 @@ constexpr float kNoWater = 0.985f, kShorted = 0.02f;
 
 inline bool plausible(float share) { return share > kShorted && share < kNoWater; }
 
+// The voltage at the water pin while nothing drives it, as a share of the supply. The capacitor lets no
+// steady current pass, so it is 0 whatever the water does. The radio board has 10 k from D0 to 3V3: if
+// that pin was not cut, the share is about 0.32 and every reading is wrong.
+constexpr float kPulledUp = 0.1f;
+
 inline float waterOhms(float share, float seriesOhms) { return seriesOhms * share / (1 - share); }
 
 // Parts per million, as most pocket TDS meters count them: half of the conductivity in uS/cm at

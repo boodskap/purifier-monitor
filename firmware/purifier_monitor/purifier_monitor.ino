@@ -17,6 +17,7 @@ constexpr uint32_t CONVERSION_MS = 400;  // the DS18B20 needs 375 ms for steps o
 // would eat the pins and put metal into the water. The capacitor in the probe's lead blocks it at
 // all times, also if this program hangs.
 constexpr uint32_t QUARTER_US = 125;
+constexpr uint32_t REST_MS = 500;   // the capacitor is empty after this, also in the purest water
 constexpr int SETTLE_CYCLES = 200;  // until the capacitor has found its middle
 constexpr int MEASURE_CYCLES = 64;
 
@@ -26,6 +27,7 @@ purifier::Quality quality;
 float ppmNow = 0;
 int16_t tenthsNow = 0;
 bool ppmKnown = false, temperatureKnown = false;
+bool pinNotCut = false;  // the radio board still pulls D0 up
 uint32_t sampledAt = 0;
 bool sampledOnce = false;
 
@@ -35,7 +37,7 @@ uint8_t measuredTrouble = 0;  // what the report that is on its way says
 uint8_t toldTrouble = 0;      // what the last report that arrived said
 
 uint8_t troubleNow() {
-  return (quality.alarm() ? kTooMuch : 0) | (water.lost() || thermometer.lost() ? kFault : 0);
+  return (quality.alarm() ? kTooMuch : 0) | (pinNotCut || water.lost() || thermometer.lost() ? kFault : 0);
 }
 
 // ---------- Temperature ----------
@@ -78,6 +80,18 @@ uint32_t half(uint8_t level) {
   return reading;
 }
 
+// Is there a voltage at the water pin although D6 is low? Then the radio board's 10 k is still on it.
+bool pulledUp() {
+  analogReference(AR_VDD4);
+  bool up = analogRead(PIN_WATER) > purifier::kPulledUp * 4095;
+  if (up) {  // perhaps only the capacitor, just after a restart
+    delay(REST_MS);
+    up = analogRead(PIN_WATER) > purifier::kPulledUp * 4095;
+  }
+  analogReference(AR_INTERNAL_3_0);
+  return up;
+}
+
 // The share of the voltage swing that is across the water, from 0 to 1. The capacitor's own voltage
 // is the same in both halves, so it drops out.
 float waterShare() {
@@ -98,7 +112,8 @@ float waterShare() {
 
 void sample() {
   temperatureKnown = readTemperature(tenthsNow);
-  const float share = waterShare();
+  pinNotCut = pulledUp();
+  const float share = pinNotCut ? 0 : waterShare();
   const uint32_t now = millis();
   thermometer.look(temperatureKnown, now);
   ppmKnown = purifier::plausible(share);

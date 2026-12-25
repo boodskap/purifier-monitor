@@ -1,5 +1,5 @@
 // Just enough of Arduino to run the sketch on a computer, with a pretend probe circuit:
-// D6 - resistor - D0 - water - capacitor - GND. Time passes only in the delays.
+// D6 - resistor - D0 - water - capacitor - GND, and the radio board's resistor from D0 to 3V3 if D0 was not cut. Time passes only in the delays.
 #pragma once
 #include <math.h>
 #include <stddef.h>
@@ -12,6 +12,7 @@ enum { AR_VDD4, AR_INTERNAL_3_0 };
 struct FakeCircuit {
   double ohms = 10000;         // the water
   double series = 4700;
+  double pullUp = 1e12;        // 10000 if D0 was not cut
   double farads = 1e-6;
   double supply = 3.3;
   double capacitor = 0;        // volts
@@ -19,12 +20,15 @@ struct FakeCircuit {
   double driven = 0;           // volts at D6
   int reference = AR_INTERNAL_3_0;
   void pass(double seconds) {
-    const double slowness = (ohms + series) * farads;
+    const double slowness = (ohms + source()) * farads;
     const double before = capacitor;
-    capacitor = driven + (capacitor - driven) * exp(-seconds / slowness);
+    capacitor = open() + (capacitor - open()) * exp(-seconds / slowness);
     charge += (capacitor - before) * farads;
   }
-  double node() const { return capacitor + (driven - capacitor) * ohms / (ohms + series); }
+  // What D6 and the two resistors are worth together, seen from D0
+  double source() const { return series * pullUp / (series + pullUp); }
+  double open() const { return (driven * pullUp + supply * series) / (series + pullUp); }
+  double node() const { return capacitor + (open() - capacitor) * ohms / (ohms + source()); }
 };
 extern FakeCircuit fakeCircuit;
 extern uint64_t fakeUs;

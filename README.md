@@ -98,7 +98,18 @@ There is also a [PDF to print](docs/wiring_diagram.pdf).
 | Thermometer, red, black, yellow | 3V3, GND, D7 |
 | Second 4.7 kΩ resistor | Between D7 and 3V3 |
 
-The capacitor has to be a ceramic one, which has no plus and minus. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+> [!CAUTION]
+> **Cut the XIAO's D0 pin before you join the two boards.** The radio board has its own 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. If they stay connected, the water can't be measured, and the battery lasts less than half as long.
+
+Work in this order:
+
+1. Solder the battery lead to the BAT+ and BAT− pads under the XIAO. The radio board covers them later.
+2. Cut the XIAO's D0 pin flush with its black strip, so that it can't enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the strip isn't soldered on yet, pull that one pin out of it instead.
+3. Join the two boards.
+4. **Check with a meter, with no battery and no USB connected, and before anything is wired to D0:** measure the resistance between D0 on the XIAO and 3V3. It must not show about 10 kΩ. If it does, D0 still touches the radio board.
+5. Solder the wires for D0 to the XIAO's own D0 pad, and then the rest as in the table.
+
+The capacitor has to be a ceramic one, which has no plus and minus. The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Loading the firmware
 
@@ -114,7 +125,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 ## Putting it together
 
-First load the firmware and try everything on the table: hold the probe's pins in a glass of purified water and then in tap water. The second number should be much higher. Do not drink that water.
+First load the firmware and try everything on the table. **If the very first report shows `sensor_fault`, the D0 pin is still connected to the radio board**: go back to the [wiring steps](#wiring). Then hold the probe's pins in a glass of purified water and then in tap water. The second number should be much higher. Do not drink that water.
 
 ![Inside of the case, with the tee and its holder in front](docs/images/inside.png)
 
@@ -122,7 +133,7 @@ First load the firmware and try everything on the table: hold the probe's pins i
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring in both cables. Put a small cable tie round each one just inside the wall, so that it cannot be pulled out.
-3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+3. Solder everything in the order given under [Wiring](#wiring), with the D0 pin cut and checked. Insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
 4. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
@@ -154,7 +165,7 @@ Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open i
 | `dissolved_solids_ppm` | what is dissolved in the water. Left out when it can't be measured |
 | `temperature_c` | the outside of the tee, close to the water's temperature |
 | `alarm` | the water has stayed above your limit |
-| `sensor_fault` | no water at the probe, a broken wire or no thermometer, for two hours |
+| `sensor_fault` | no water at the probe, a broken wire or no thermometer, for two hours. At once if the D0 pin was not cut |
 | `battery_mv`, `battery_low` | its battery |
 
 ### Compare it once, or the number means little
@@ -203,7 +214,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 
 ## Battery
 
-**Expected life: a little over a year on one charge.** This is a calculation and not a measurement. It takes about 3 mAh a day, half of it the cell's own loss, from about 1500 usable mAh. A weak radio link shortens it.
+**Expected life: a little over a year on one charge.** This is a calculation and not a measurement. It takes about 3 mAh a day, half of it the cell's own loss, from about 1500 usable mAh. A weak radio link shortens it. **It counts on the [cut D0 pin](#wiring):** without the cut, the radio board's resistor would take about 5 mAh a day more, and leave about half a year.
 
 There is no solar panel, because a kitchen is too dark for one. To charge:
 
