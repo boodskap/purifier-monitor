@@ -46,7 +46,7 @@ Nothing else does. The steel thermometer lies outside against the tee, and the p
 
 ## Parts and cost
 
-About **₹2,650** for one monitor, before delivery. The prices come from Indian shops' pages and search results in December 2026, and those marked "est." are our estimates. A certified tee can cost more. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,665** for one monitor, before delivery. The prices come from Indian shops' pages and search results in December 2026, and those marked "est." are our estimates. A certified tee can cost more. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -60,8 +60,11 @@ About **₹2,650** for one monitor, before delivery. The prices come from Indian
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: two 4 mm pan head, two 3.5 mm countersunk | 15 (est.) |
 | About 85 g of PETG or ASA filament | 90 (est.) |
 | Wire, heat-shrink tube, 3 mm foam, mounting tape, cable ties (two 4.8 mm wide, three small), epoxy | 130 (est.) |
+
+The [circuit board](#circuit-board) is optional and not in this sum.
 
 You also need a pocket TDS meter once, to compare. They cost a few hundred rupees.
 
@@ -111,6 +114,41 @@ Work in this order:
 
 The capacitor has to be a ceramic one, which has no plus and minus. The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures show the radio boards simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**The files** are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the [files for the board maker](hardware/pcb/fabrication/purifier_monitor_gerbers.zip), the parts list, the placement list and the [circuit diagram as a PDF](hardware/pcb/fabrication/purifier_monitor_schematic.pdf). `board.py` and `fit.json` are the short description that the project was made from.
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The shop's part numbers are left empty in the parts list, because we could not check them. The board maker can fit the small parts, or you solder them by hand. You always solder the three plugs and the two radio boards yourself.
+
+| Plug | What goes in |
+|---|---|
+| BATTERY, JST PH with 2 pins | The two wires from the case's spring contacts. Plus and minus are printed on the board |
+| WATER, JST XH with 2 pins | The water probe, either way round |
+| THERMOMETER, JST XH with 3 pins | 3V: red, D: yellow, G: black |
+
+Build it in this order:
+
+1. Solder the small parts, then the plugs. **Never leave out or bridge C3**, the 1 µF capacitor: it keeps direct current out of the drinking water.
+2. Solder a short, stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through its two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Give it power from USB only, and load the program. Then pull out USB, check the battery's plus and minus with a meter, and plug it in.
+
+**You don't cut the D0 pin when you use this board.** D0 does not reach the LoRa board here. For the same reason, never plug the LoRa board straight onto this XIAO.
+
+**In the case,** the board lies on the three small posts, held by M2 × 5 mm screws. Longer ones would come through the back. Cut the soldered pins under the board to 2 mm or less. The board stops short of the two wall screws at the ends, so you can still reach them.
+
+**Measure your radio kit before you order.** We assumed 8.5 mm for the height of the LoRa board's sockets and 1.2 mm for the thickness of both radio boards.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -125,7 +163,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 ## Putting it together
 
-First load the firmware and try everything on the table. **If the very first report shows `sensor_fault`, the D0 pin is still connected to the radio board**: go back to the [wiring steps](#wiring). Then hold the probe's pins in a glass of purified water and then in tap water. The second number should be much higher. Do not drink that water.
+First load the firmware and try everything on the table. **If you wired it by hand and the very first report shows `sensor_fault`, the D0 pin is still connected to the radio board**: go back to the [wiring steps](#wiring). Then hold the probe's pins in a glass of purified water and then in tap water. The second number should be much higher. Do not drink that water.
 
 ![Inside of the case, with the tee and its holder in front](docs/images/inside.png)
 
@@ -133,7 +171,7 @@ First load the firmware and try everything on the table. **If the very first rep
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring in both cables. Put a small cable tie round each one just inside the wall, so that it cannot be pulled out.
-3. Solder everything in the order given under [Wiring](#wiring), with the D0 pin cut and checked. Insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+3. Solder everything in the order given under [Wiring](#wiring), with the D0 pin cut and checked. Insulate every joint, and stick in the radio. Or fit the [circuit board](#circuit-board) and plug in the cables. Keep the antenna flat along a side wall. Leave the lid off for now.
 4. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
@@ -151,7 +189,7 @@ First load the firmware and try everything on the table. **If the very first rep
 5. Shut the water, open the tap to let the pressure out, and cut the tube square with a sharp blade. Push both ends and the probe's stem into the tee up to the stop, and pull on each to check.
 6. Close the two cable ties over the tee, snug and not tight.
 7. Turn the water on. Keep a dry tissue under the tee for an hour, and look again the next day. Pour away the first full tank.
-8. Fix the case where it stays dry. "PURIFIER" reads upright when the cables leave downward. **Let the cables hang in a loop that is lower than the case.**
+8. Fix the case where it stays dry, with **all four wall screws**, while the lid and the pack are off: two 4 mm pan head screws behind the pack, and two 3.5 mm countersunk screws at the two ends of the electronics. Then screw on the lid. "PURIFIER" reads upright when the cables leave downward. **Let the cables hang in a loop that is lower than the case.**
 9. Put the pack in: tabs first, then press the other end down until it clicks.
 
 The [Leak Sensor](https://github.com/boodskap/leak-sensor) on the floor below is a sensible companion.
@@ -240,7 +278,7 @@ The monitor watches nothing while the pack is out. The receiver says when the ba
 - **Pins get dirty.** Compare with a pocket meter every few months.
 - **Every added joint can leak.** Look at it from time to time.
 - **The case is not waterproof.**
-- **The battery pack's latch is only simulated.** With a 20 N pull (about 2 kg) in PETG at 40 °C, the weakest place kept a factor of about 2. A poor print can break earlier. Fix the case where nobody pulls at it, and not on a ceiling.
+- **The strength of the case is only simulated.** With a 20 N pull (about 2 kg) in PETG at 40 °C, the battery pack's latch kept a factor of about 2.3 at its weakest place, and the case on its four wall screws about 8. A poor print can break earlier, so print one pack first and try its latch by hand. Fix the case where nobody pulls at it, and not on a ceiling.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
@@ -248,8 +286,8 @@ The monitor watches nothing while the pack is out. The receiver says when the ba
 
 This repository is a start for a company that wants to take it further.
 
-- **Untested so far:** every print and fit, the wiring, the range, the battery life, the joint's tightness over months, and how well the number agrees with a laboratory's.
-- **Improve:** a probe with its thermometer inside, made of materials with a drinking-water certificate; a second probe in the incoming water, to show what share the membrane removes; a flow switch, to measure only while water runs and to count litres for the filter change; a circuit board in place of hand wiring; a splash-proof case.
+- **Untested so far:** every print and fit, the wiring, the circuit board, the range, the battery life, the joint's tightness over months, and how well the number agrees with a laboratory's.
+- **Improve:** a probe with its thermometer inside, made of materials with a drinking-water certificate; a second probe in the incoming water, to show what share the membrane removes; a flow switch, to measure only while water runs and to count litres for the filter change; one board that carries its own certified radio module, in place of the two bought radio boards; a splash-proof case.
 - **Look at:** drinking-water approval of every wetted part (NSF/ANSI 61 and 58, and what BIS asks for RO purifiers in IS 16240); pressure and burst tests of the joints; equipment type approval for the radio in India (WPC); BIS registration for the lithium cell (IS 16046).
 
 ## In this repository
@@ -259,6 +297,7 @@ This repository is a start for a company that wants to take it further.
 | [`firmware/purifier_monitor`](firmware/purifier_monitor) | The program. `purifier_monitor.ino` and `purifier_logic.h` are about purifiers. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. `source/picture` lays the parts out for the pictures above |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, parts list |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
