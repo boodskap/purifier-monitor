@@ -240,6 +240,7 @@ The monitor watches nothing while the pack is out. The receiver says when the ba
 - **Pins get dirty.** Compare with a pocket meter every few months.
 - **Every added joint can leak.** Look at it from time to time.
 - **The case is not waterproof.**
+- **The battery pack's latch is only simulated.** With a 20 N pull (about 2 kg) in PETG at 40 °C, the weakest place kept a factor of about 2. A poor print can break earlier. Fix the case where nobody pulls at it, and not on a ceiling.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
