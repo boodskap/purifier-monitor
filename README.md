@@ -129,6 +129,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/purifier_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **The files** are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the [files for the board maker](hardware/pcb/fabrication/purifier_monitor_gerbers.zip), the parts list, the placement list and the [circuit diagram as a PDF](hardware/pcb/fabrication/purifier_monitor_schematic.pdf). `board.py` and `fit.json` are the short description that the project was made from.
 
 **To order:** 2 layers, 1.6 mm thick, lead-free finish. The shop's part numbers are left empty in the parts list, because we could not check them. The board maker can fit the small parts, or you solder them by hand. You always solder the three plugs and the two radio boards yourself.
