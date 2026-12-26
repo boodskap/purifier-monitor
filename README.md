@@ -11,8 +11,10 @@ A battery monitor for a home RO water purifier that you can print and build your
 > [!CAUTION]
 > **A good reading does not mean that the water is safe to drink.** Dissolved solids say nothing about germs, and too little about most poisons: water can hold bacteria, viruses, lead, arsenic, fluoride or pesticides in harmful amounts and still show a low number. This monitor only notices that your purifier's result has changed. Go on servicing the purifier on time, and have the water tested by a laboratory if you doubt it.
 
-> [!IMPORTANT]
-> This is a first prototype and a proof of concept. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or put into a purifier yet. It has no approval for use with drinking water. Have someone qualified check the design, the wiring and the plumbing before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> It has no approval for use with drinking water. Have someone qualified check the plumbing before you use it.
 
 ## What it does
 
