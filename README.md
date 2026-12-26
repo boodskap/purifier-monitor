@@ -4,6 +4,10 @@ A battery monitor for a home RO water purifier that you can print and build your
 
 ![The tee and probe in the purifier's tube, with the case beside it](docs/images/where_it_goes.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **A good reading does not mean that the water is safe to drink.** Dissolved solids say nothing about germs, and too little about most poisons: water can hold bacteria, viruses, lead, arsenic, fluoride or pesticides in harmful amounts and still show a low number. This monitor only notices that your purifier's result has changed. Go on servicing the purifier on time, and have the water tested by a laboratory if you doubt it.
 
@@ -118,9 +122,7 @@ The capacitor has to be a ceramic one, which has no plus and minus. The radio bo
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#water-purifier-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures show the radio boards simplified.
 
